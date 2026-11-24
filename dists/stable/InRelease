@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Tue, 24 Nov 2026 06:10:11 +0000
+Description: DeblissOS classroom tools
+Label: DeblissOS
+Origin: DeblissOS
+Suite: stable
+MD5Sum:
+ c8411f32a1f2cfdd804390333d09f3b6              187 Release
+ 17e4e357f27a1441f906b80bc2ee5961             1472 main/binary-amd64/Packages
+ be7580de9f932d06dcfd09b05d6d4763              738 main/binary-amd64/Packages.gz
+ 17e4e357f27a1441f906b80bc2ee5961             1472 main/binary-arm64/Packages
+ be7580de9f932d06dcfd09b05d6d4763              738 main/binary-arm64/Packages.gz
+SHA1:
+ 4cfaaecfba4705b97bce62981fc3197d2a802b18              187 Release
+ 9c1cd69af66e316cf360af4d4c6ee275fa5937b7             1472 main/binary-amd64/Packages
+ 3590dea1476c27aa73aa2e774dd49f0df5068320              738 main/binary-amd64/Packages.gz
+ 9c1cd69af66e316cf360af4d4c6ee275fa5937b7             1472 main/binary-arm64/Packages
+ 3590dea1476c27aa73aa2e774dd49f0df5068320              738 main/binary-arm64/Packages.gz
+SHA256:
+ ca56ec46dcbc6fa217b6ca5553869704e84b2fd04ed6890c0b402d14dd8ed0ee              187 Release
+ c2c563b2df3b3b5e3a78f1bd996224eaf130affb54dabbcda930853a3088a616             1472 main/binary-amd64/Packages
+ a23f744e1bd4ab811842e830e555c7402932eda56b0826bbf616075115169ea1              738 main/binary-amd64/Packages.gz
+ c2c563b2df3b3b5e3a78f1bd996224eaf130affb54dabbcda930853a3088a616             1472 main/binary-arm64/Packages
+ a23f744e1bd4ab811842e830e555c7402932eda56b0826bbf616075115169ea1              738 main/binary-arm64/Packages.gz
+SHA512:
+ 5aa0dd012b8a67f51b8fa8898d39bbef7f9ea065feaa9859d8e85a9112ed6e6583fae3b15b449b9e0ac286fdc253a70badc5f3a6fc6e952e599a4525be6e928a              187 Release
+ 3f55ca334b392560107195887cad927332e1139b5ac4eb266dfe88b4bc5a6e4c34905b0e32f309c75db83e8e03328b8b1090cb729ae33cdf0eb85fc9782bad6b             1472 main/binary-amd64/Packages
+ b505a4366e1105c3a65c053808736999ea8182572b73bdfdb1e8ce667dec976851aac04f21546089f600d3579466f05e8cea4be596d90cd700b2d222890ca582              738 main/binary-amd64/Packages.gz
+ 3f55ca334b392560107195887cad927332e1139b5ac4eb266dfe88b4bc5a6e4c34905b0e32f309c75db83e8e03328b8b1090cb729ae33cdf0eb85fc9782bad6b             1472 main/binary-arm64/Packages
+ b505a4366e1105c3a65c053808736999ea8182572b73bdfdb1e8ce667dec976851aac04f21546089f600d3579466f05e8cea4be596d90cd700b2d222890ca582              738 main/binary-arm64/Packages.gz
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYIAB0WIQSvbBEbEZYEMJ3R4JMOySDoQ2vPCQUCawUqRAAKCRAOySDoQ2vP
+CbVPAQCk4bNVFBkGT49gYaTtqNkcGv0GR8re6zNW236nRcLDrgEA76CPNjMzdBIh
+udCBXhomNUbdnxWbt0Ifb935V6FEWAk=
+=rqwg
+-----END PGP SIGNATURE-----
