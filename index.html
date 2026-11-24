@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeblissOS APT Repository</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #140a1f; color: #f3eef8; max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; }
+    h1 { color: #ff79c6; margin-bottom: 0.25rem; }
+    code, pre { background: #221433; color: #8be9fd; border-radius: 6px; }
+    code { padding: 0.15rem 0.4rem; }
+    pre { padding: 1rem; overflow-x: auto; border: 1px solid #3a2454; }
+    a { color: #bd93f9; }
+    .meta { color: #b9a8cc; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>DeblissOS APT Repository</h1>
+  <p class="meta">Signed Debian 13 (Trixie) package archive for DeblissOS Classroom.</p>
+  <h2>Signing Key</h2>
+  <p>Fingerprint: <code>AF6C111B119604309DD1E0930EC920E8436BCF09</code></p>
+  <ul>
+    <li><a href="deblissos-archive-keyring.gpg">deblissos-archive-keyring.gpg</a></li>
+    <li><a href="SHA256SUMS">SHA256SUMS</a></li>
+    <li>Suites: <a href="dists/stable/InRelease">stable</a> | <a href="dists/testing/InRelease">testing</a></li>
+  </ul>
+  <h2>Client Setup (Debian 13)</h2>
+  <pre>sudo curl -fsSL https://aitshiroku.github.io/DeblissOS-Classroom/deblissos-archive-keyring.gpg \
+  -o /usr/share/keyrings/deblissos-archive-keyring.gpg
+
+cat &lt;&lt;'EOF' | sudo tee /etc/apt/sources.list.d/deblissos.sources
+Types: deb
+URIs: https://aitshiroku.github.io/DeblissOS-Classroom/
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/deblissos-archive-keyring.gpg
+EOF
+
+sudo apt update &amp;&amp; sudo apt install deblissos-tools</pre>
+</body>
+</html>
