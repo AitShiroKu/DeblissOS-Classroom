@@ -1,0 +1,5 @@
+// Managed by Ansible - DeblissOS automated security upgrades
+APT::Periodic::Update-Package-Lists "{{ base_apt_periodic_update_interval | default(1) }}";
+APT::Periodic::Download-Upgradeable-Packages "{{ base_apt_periodic_download_interval | default(1) }}";
+APT::Periodic::AutocleanInterval "{{ base_apt_periodic_autoclean_interval | default(7) }}";
+APT::Periodic::Unattended-Upgrade "{{ base_apt_periodic_unattended_upgrade_interval | default(1) }}";

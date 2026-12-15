@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=DeblissOS Installer
+Icon=/etc/calamares/branding/deblissos/logo.png
+Exec=/usr/local/bin/deblissos-install
+TryExec=/usr/bin/calamares-install-debian

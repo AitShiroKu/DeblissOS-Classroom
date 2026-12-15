@@ -1,0 +1,14 @@
+# DeblissOS Classroom Ansible Inventory Example
+# Uses RFC 5737 TEST-NET-1 (192.0.2.0/24) documentation addresses.
+# Replace with verified school network hostnames and reserved IPs during pilot deployment.
+
+[teacher]
+teacher-01 ansible_host=192.0.2.10
+
+[students]
+student-01 ansible_host=192.0.2.21
+student-02 ansible_host=192.0.2.22
+
+[classroom:children]
+teacher
+students

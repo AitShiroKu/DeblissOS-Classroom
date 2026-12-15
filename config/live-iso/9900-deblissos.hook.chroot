@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+for session in plasmax11 cinnamon; do test -s "/usr/share/xsessions/$session.desktop"; done
+test -x /usr/bin/calamares
+test -x /usr/bin/unsquashfs
+test -x /usr/sbin/locale-gen
+update-cracklib
+test -s /var/cache/cracklib/cracklib_dict.pwd
+test -x /usr/sbin/deblissos-firstboot-provision
+printf '%s\n' /usr/bin/sddm > /etc/X11/default-display-manager
+systemctl enable --force sddm.service
+systemctl disable ssh.service ssh.socket veyon.service
+mkdir -p /etc/systemd/system/deblissos-firstboot.service.d
+printf '[Unit]\nConditionKernelCommandLine=!boot=live\n' > /etc/systemd/system/deblissos-firstboot.service.d/installed-only.conf
+rm -f /etc/ssh/ssh_host_*_key /etc/ssh/ssh_host_*_key.pub /var/lib/systemd/random-seed /var/lib/dbus/machine-id
+: > /etc/machine-id
+ln -s /etc/machine-id /var/lib/dbus/machine-id
+test -s /etc/calamares/branding/deblissos/branding.desc
+test -s /etc/calamares/branding/deblissos/welcome.png
+test -s /etc/calamares/branding/deblissos/logo.png

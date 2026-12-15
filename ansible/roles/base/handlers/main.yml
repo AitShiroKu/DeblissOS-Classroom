@@ -1,0 +1,10 @@
+---
+# Handlers for base role
+- name: Restart unattended-upgrades
+  ansible.builtin.systemd:
+    name: unattended-upgrades
+    state: restarted
+
+- name: Update locales
+  ansible.builtin.command: locale-gen
+  changed_when: false
