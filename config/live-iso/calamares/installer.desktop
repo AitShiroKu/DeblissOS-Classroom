@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install DeblissOS
+Name[th]=ติดตั้ง DeblissOS
+GenericName=Calamares Installer
+Exec=calamares-install-debian
+Comment=Calamares — DeblissOS Classroom Installer
+Keywords=calamares;system;install;debian;installer
+Icon=/etc/calamares/branding/deblissos/logo.png
+Terminal=false
+Categories=Qt;System;
+StartupWMClass=calamares
+StartupNotify=True

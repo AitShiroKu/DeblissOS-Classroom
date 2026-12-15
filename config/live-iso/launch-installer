@@ -1,0 +1,4 @@
+#!/bin/sh
+case " $(cat /proc/cmdline) " in
+  *' deblissos.install '*) exec calamares-install-debian ;;
+esac

@@ -1,0 +1,13 @@
+/* Retain native form controls and focus indicators. */
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #d92782, stop:0.55 #783adc, stop:1 #126fb3);
+}
+#aboutButton, #sidebarApp QPushButton, #sidebarApp QToolButton {
+    color: #211a3a;
+    background-color: #e5dafa;
+    border: 1px solid #c3b1ec;
+    border-radius: 5px;
+    padding: 4px 10px;
+}
+#aboutButton:hover, #aboutButton:focus { background-color: #ffffff; }

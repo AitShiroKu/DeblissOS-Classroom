@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+test -d live
+kernel=$(basename "$(ls live/vmlinuz-* | sort -V | tail -1)")
+initrd=initrd.img-${kernel#vmlinuz-}
+test -s "live/$kernel"
+test -s "live/$initrd"
+args='boot=live components quiet username=student hostname=deblissos-live'
+test -s isolinux/vesamenu.c32
+cat > isolinux/isolinux.cfg <<EOF
+default vesamenu.c32
+prompt 0
+timeout 120
+menu title DeblissOS Classroom 13   |   Live USB
+EOF
+cat > boot/grub/grub.cfg <<EOF
+set default=0
+set timeout=12
+search --no-floppy --file --set=root /live/filesystem.squashfs
+EOF
+entry() {
+    cat >> isolinux/isolinux.cfg <<EOF
+label $1
+  menu label $2
+  linux /live/$kernel
+  initrd /live/$initrd
+  append $args $3
+EOF
+    cat >> boot/grub/grub.cfg <<EOF
+menuentry '$2' {
+    linux /live/$kernel $args $3
+    initrd /live/$initrd
+}
+EOF
+}
+entry kde 'DeblissOS 13 - Live KDE Plasma (X11)' ''
+entry cinnamon 'DeblissOS 13 - Live Cinnamon' 'deblissos.cinnamon'
+entry install 'Install DeblissOS 13 - KDE Plasma or Cinnamon' 'deblissos.install'
+entry fallback 'DeblissOS 13 - Live KDE (basic graphics)' 'nomodeset'
