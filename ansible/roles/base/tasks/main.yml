@@ -1,0 +1,59 @@
+---
+# Tasks for base role - Debian 13 baseline setup
+- name: Ensure apt cache is updated
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Install baseline Debian packages
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install DeblissOS archive keyring
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../config/apt/deblissos-archive-keyring.gpg"
+    dest: "{{ base_deblissos_apt_keyring_dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+  when:
+    - ansible_os_family == "Debian"
+    - base_deblissos_apt_enabled | bool
+  register: base_deblissos_keyring
+
+- name: Configure DeblissOS signed APT repository
+  ansible.builtin.template:
+    src: etc/apt/sources.list.d/deblissos.sources.j2
+    dest: /etc/apt/sources.list.d/deblissos.sources
+    owner: root
+    group: root
+    mode: "0644"
+  when:
+    - ansible_os_family == "Debian"
+    - base_deblissos_apt_enabled | bool
+  register: base_deblissos_source
+
+- name: Install DeblissOS classroom packages from signed repository
+  ansible.builtin.apt:
+    name: "{{ base_deblissos_packages }}"
+    state: present
+    update_cache: "{{ (base_deblissos_keyring is changed) or (base_deblissos_source is changed) }}"
+  when:
+    - ansible_os_family == "Debian"
+    - base_deblissos_apt_enabled | bool
+
+- name: Configure system timezone
+  community.general.timezone:
+    name: "{{ base_timezone }}"
+
+- name: Configure automated security upgrades
+  ansible.builtin.template:
+    src: etc/apt/apt.conf.d/20auto-upgrades.j2
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: '0644'
+  when: base_unattended_upgrades_enabled | bool

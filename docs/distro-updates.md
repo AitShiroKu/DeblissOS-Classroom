@@ -4,11 +4,41 @@ Status: tested prototype for https://github.com/AitShiroKu/DeblissOS-Classroom. 
 
 ## Package ownership
 
-`deblissos-tools` 0.1.0 installs the session helper in `/usr/sbin` and an application-menu entry in `/usr/share/applications`. It has no maintainer scripts, triggers, services, automatic upgrades, or profile migrations. Installing it does not restart SDDM or terminate sessions. It requires password-protected sudo and does not grant student privileges.
+`deblissos-tools` 0.1.1 installs the session helper in `/usr/sbin` and an application-menu entry in `/usr/share/applications`. It has no maintainer scripts, triggers, services, automatic upgrades, or profile migrations. Installing it does not restart SDDM or terminate sessions. It requires password-protected sudo and does not grant student privileges.
 
 The current Ansible desktop shortcut still calls the helper in `/usr/local/sbin`. These files remain Ansible-owned. For the pilot, test the package menu entry separately; after package acceptance, change the managed admin desktop shortcut to `/usr/sbin/deblissos-return-to-student` and retire the old helper in a controlled migration. Until then, package upgrades affect only the new menu entry. Do not assume the old shortcut receives package fixes.
 
 Keep school-specific firewall sources, Veyon keys, and account enrollment in Ansible. Future config packages need explicit conffile and migration design. Never modify live student Plasma profiles from package install hooks.
+
+## Andromeda power-menu repair (0.1.1)
+
+The owner confirmed mouse click and Space work before/after user switching with
+the tested `onPressed` → `onClicked` change. Installation only adds the repair
+tool; it does not modify any profile or reload Plasma. No third-party launcher
+bundle is redistributed.
+
+Check as the profile owner (admin may use sudo):
+
+```sh
+sudo -u student /usr/sbin/deblissos-repair-andromeda-power
+```
+
+To apply, save work, log student out, and ensure autologin has not reopened
+Plasma during the maintenance window. Do not kill an active student session.
+From admin, run the same command with `--apply`. Only the exact tested original
+SHA256 is accepted; unknown versions/customizations and symlinks are refused.
+It runs without root privileges, saves an exclusive same-directory backup
+`Header.qml.deblissos-before-power-click`, and replaces the file atomically.
+An already patched file is a no-op, including during an active session.
+Start a new student Plasma session and test mouse and Space before/after
+switching; do not force-restart Plasma with unsaved work.
+
+For rollback, while student Plasma is stopped, verify the backup SHA256 is
+`11dbc9503beda1acb80cdd185a0e56be83f5707c84c6b4f81aaf7c80fd3ce41e`
+and the current file is the unmodified patched version
+`6c9cba922b2e3e5dc6a84a4feb8a5616dd4f79ca12b6e2700fc05287e8cc5b13`.
+Restore the backup as student, retaining ownership/mode. Package downgrade alone
+does not revert an explicitly applied profile repair.
 
 ## Build and test
 
@@ -16,7 +46,7 @@ On Debian 13 (also used as the target for integration tests):
 
 ```sh
 bash scripts/build-tools-deb.sh dist
-dpkg-deb --info dist/deblissos-tools_0.1.0_all.deb
+dpkg-deb --info dist/deblissos-tools_0.1.1_all.deb
 bash tests/test_update_pipeline.sh
 ```
 
@@ -27,7 +57,7 @@ Build uses a fixed default `SOURCE_DATE_EPOCH`; release automation may set it to
 Use a dedicated OpenPGP signing key in an external protected key store. Back it up outside the repository; never commit its private key or passphrase. Use a disposable key for tests. Supply its full fingerprint:
 
 ```sh
-bash scripts/build-apt-repository.sh apt-repository testing FULL_FINGERPRINT dist/deblissos-tools_0.1.0_all.deb
+bash scripts/build-apt-repository.sh apt-repository testing FULL_FINGERPRINT dist/deblissos-tools_0.1.1_all.deb
 ```
 
 Requires `apt-utils`, `dpkg`, `gnupg`, and `gzip`. The output directory must be new. The builder supports architecture-independent packages, indexed for amd64 and arm64; target runtime acceptance is currently limited to Debian 13 Plasma X11. Keep an archive of older packages and publication trees. When replacing a live repository, retain historical pool files so clients using older indexes can still download them. Deploy the complete tree atomically. This builder creates one suite per output tree; merge suites in staging before publishing a combined site.

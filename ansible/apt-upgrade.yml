@@ -1,0 +1,68 @@
+---
+# DeblissOS Classroom - APT Update & Upgrade Maintenance Playbook
+- name: Update APT cache and upgrade packages across classroom hosts
+  hosts: "{{ apt_upgrade_hosts | default('classroom') }}"
+  become: true
+  serial: "{{ apt_upgrade_serial | default('100%') }}"
+  vars:
+    apt_upgrade_mode: safe
+    apt_autoremove: true
+    apt_autoclean: true
+    apt_allow_reboot: false
+    apt_enroll_deblissos_repo: true
+    deblissos_apt_uri: "https://aitshiroku.github.io/DeblissOS-Classroom/"
+    deblissos_apt_suite: stable
+    deblissos_apt_keyring_dest: "/usr/share/keyrings/deblissos-archive-keyring.gpg"
+  tasks:
+    - name: Ensure DeblissOS archive keyring is installed
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../config/apt/deblissos-archive-keyring.gpg"
+        dest: "{{ deblissos_apt_keyring_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+      when:
+        - ansible_os_family == "Debian"
+        - apt_enroll_deblissos_repo | bool
+      tags: [apt, deblissos-repo]
+
+    - name: Ensure DeblissOS signed APT source is configured
+      ansible.builtin.template:
+        src: roles/base/templates/etc/apt/sources.list.d/deblissos.sources.j2
+        dest: /etc/apt/sources.list.d/deblissos.sources
+        owner: root
+        group: root
+        mode: "0644"
+      vars:
+        base_deblissos_apt_uri: "{{ deblissos_apt_uri }}"
+        base_deblissos_apt_suite: "{{ deblissos_apt_suite }}"
+        base_deblissos_apt_keyring_dest: "{{ deblissos_apt_keyring_dest }}"
+      when:
+        - ansible_os_family == "Debian"
+        - apt_enroll_deblissos_repo | bool
+      tags: [apt, deblissos-repo]
+
+    - name: Update APT package cache and upgrade installed packages
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 0
+        upgrade: "{{ apt_upgrade_mode }}"
+        autoremove: "{{ apt_autoremove | bool }}"
+        autoclean: "{{ apt_autoclean | bool }}"
+      when: ansible_os_family == "Debian"
+      tags: [apt, upgrade]
+
+    - name: Check whether a system reboot is required
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: apt_reboot_required
+      tags: [apt, reboot-check]
+
+    - name: Reboot host when explicitly authorized and required
+      ansible.builtin.reboot:
+        msg: "Rebooting for DeblissOS maintenance updates"
+        reboot_timeout: 600
+      when:
+        - apt_allow_reboot | bool
+        - apt_reboot_required.stat.exists
+      tags: [apt, reboot]

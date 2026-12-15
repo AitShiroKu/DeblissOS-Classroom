@@ -1,0 +1,14 @@
+[Unit]
+Description=DeblissOS First-Boot Identity Provisioning
+DefaultDependencies=no
+After=local-fs.target systemd-remount-fs.service
+Before=sysinit.target network-pre.target ssh.service sddm.service
+ConditionPathExists=!/var/lib/deblissos/firstboot.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/deblissos-firstboot-provision
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target
