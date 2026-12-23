@@ -1,0 +1,33 @@
+---
+componentName: deblissos
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,610px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName: DeblissOS Classroom
+    shortProductName: DeblissOS
+    version: "13"
+    shortVersion: "13"
+    versionedName: DeblissOS Classroom 13
+    shortVersionedName: DeblissOS 13
+    # Keep the Debian bootloader identifier used by the existing installer.
+    bootloaderEntryName: Debian
+    productUrl: https://github.com/AitShiroKu/DeblissOS-Classroom
+    supportUrl: https://github.com/AitShiroKu/DeblissOS-Classroom#readme
+    knownIssuesUrl: https://github.com/AitShiroKu/DeblissOS-Classroom/issues
+    releaseNotesUrl: https://www.debian.org/releases/trixie/releasenotes
+images:
+    productLogo: logo.png
+    productIcon: logo.png
+    productWelcome: welcome.png
+style:
+    SidebarBackground: "#19152F"
+    SidebarText: "#E7E3FB"
+    SidebarTextCurrent: "#FFFFFF"
+    SidebarBackgroundCurrent: "#6938BE"
+slideshow: show.qml
+slideshowAPI: 2

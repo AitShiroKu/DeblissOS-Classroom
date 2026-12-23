@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://aitshiroku.github.io/DeblissOS-Classroom/
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/deblissos-archive-keyring.gpg

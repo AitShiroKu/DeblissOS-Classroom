@@ -1,0 +1,27 @@
+---
+# Defaults for base role - role-prefixed variables
+base_timezone: "{{ timezone | default('Asia/Bangkok') }}"
+base_locale_default: "{{ locale_default | default('en_US.UTF-8') }}"
+base_locales_to_generate: "{{ locales_to_generate | default(['en_US.UTF-8 UTF-8', 'th_TH.UTF-8 UTF-8']) }}"
+
+base_packages:
+  - sudo
+  - openssh-server
+  - locales
+  - tzdata
+  - unattended-upgrades
+  - ca-certificates
+  - curl
+
+base_unattended_upgrades_enabled: "{{ unattended_upgrades_enabled | default(true) }}"
+base_apt_periodic_update_interval: "{{ apt_periodic_update_interval | default(1) }}"
+base_apt_periodic_download_interval: "{{ apt_periodic_download_interval | default(1) }}"
+base_apt_periodic_autoclean_interval: "{{ apt_periodic_autoclean_interval | default(7) }}"
+base_apt_periodic_unattended_upgrade_interval: "{{ apt_periodic_unattended_upgrade_interval | default(1) }}"
+
+base_deblissos_apt_enabled: "{{ deblissos_apt_enabled | default(true) }}"
+base_deblissos_apt_uri: "{{ deblissos_apt_uri | default('https://aitshiroku.github.io/DeblissOS-Classroom/') }}"
+base_deblissos_apt_suite: "{{ deblissos_apt_suite | default('stable') }}"
+base_deblissos_apt_keyring_dest: "/usr/share/keyrings/deblissos-archive-keyring.gpg"
+base_deblissos_packages:
+  - deblissos-tools
